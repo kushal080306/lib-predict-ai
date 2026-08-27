@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LibPredict AI — Library Demand Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">📚 <span>LibPredict</span><small>AI Library Intelligence</small></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav" data-page="books">▣ Books</button>
+    <button class="nav" data-page="predict">✦ AI Predictions</button>
+    <button class="nav" data-page="recommend">☷ Purchase Planner</button>
+    <button class="nav" data-page="history">↗ Borrowing Trends</button>
+  </nav>
+  <div class="side-note"><b>AI Engine</b><span>Demand forecasting is running locally in your browser.</span><i>● Online</i></div>
+</aside>
+<main>
+<header><div><button id="mobileMenu">☰</button><h1 id="pageTitle">Library Dashboard</h1><p id="subtitle">Predict demand before students reach the library.</p></div><div class="actions"><button id="export" class="ghost">⇩ Export CSV</button><button id="addTop" class="primary">＋ Add Book</button></div></header>
+
+<section id="dashboard" class="page active">
+<div class="cards">
+ <div class="metric"><span>Total Titles</span><b id="mTitles">0</b><em>Catalog size</em></div>
+ <div class="metric"><span>Available Copies</span><b id="mCopies">0</b><em>Ready to issue</em></div>
+ <div class="metric"><span>High Demand</span><b id="mHigh">0</b><em>Next 30 days</em></div>
+ <div class="metric"><span>Reorder Alerts</span><b id="mAlerts">0</b><em>AI recommendation</em></div>
+</div>
+<div class="grid2">
+ <div class="panel"><div class="panelHead"><div><small>FORECAST</small><h2>Predicted demand</h2></div><select id="dashFilter"><option value="all">Next 30 days</option><option value="high">High demand only</option></select></div><div id="forecastBars"></div></div>
+ <div class="panel"><div class="panelHead"><div><small>AI INSIGHT</small><h2>Library intelligence</h2></div></div><div id="insights"></div></div>
+</div>
+<div class="panel"><div class="panelHead"><div><small>ATTENTION NEEDED</small><h2>Recommended purchases</h2></div><button class="linkBtn" data-page="recommend">View all →</button></div><div id="alertList"></div></div>
+</section>
+
+<section id="books" class="page">
+<div class="panel"><div class="toolbar"><input id="bookSearch" placeholder="Search title, author or category…"><select id="catFilter"><option value="all">All categories</option></select><button class="primary" id="addBook">＋ Add Book</button></div><div class="tableWrap"><table><thead><tr><th>Book</th><th>Category</th><th>Copies</th><th>Monthly Borrows</th><th>Predicted</th><th>Demand</th><th></th></tr></thead><tbody id="bookTable"></tbody></table></div></div>
+</section>
+
+<section id="predict" class="page">
+<div class="panel"><div class="panelHead"><div><small>AI FORECASTING</small><h2>Demand predictions</h2><p class="muted">The demo model combines recent borrowing rate, trend, copies and seasonal/exam demand.</p></div><button class="primary" id="runAI">✦ Recalculate AI Forecast</button></div><div id="predictionCards" class="predictionGrid"></div></div>
+</section>
+
+<section id="recommend" class="page">
+<div class="panel"><div class="panelHead"><div><small>DECISION SUPPORT</small><h2>Purchase planner</h2><p class="muted">AI estimates additional copies needed to meet forecast demand.</p></div></div><div id="purchaseList"></div></div>
+</section>
+
+<section id="history" class="page">
+<div class="grid2"><div class="panel"><div class="panelHead"><div><small>USAGE</small><h2>Borrowing by category</h2></div></div><div id="categoryChart"></div></div><div class="panel"><div class="panelHead"><div><small>SEASONAL SIGNAL</small><h2>What is driving demand?</h2></div></div><div id="seasonal"></div></div></div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modalBox"><button class="close" id="close">×</button><h2>Add library book</h2><p class="muted">Add a title to include it in the AI forecast.</p><form id="bookForm">
+<label>Title<input id="fTitle" required></label><label>Author<input id="fAuthor" required></label>
+<div class="two"><label>Category<select id="fCat" required><option>Computer Science</option><option>Engineering</option><option>Business</option><option>Science</option><option>Mathematics</option><option>Literature</option><option>General</option></select></label><label>Copies<input id="fCopies" type="number" min="0" value="3" required></label></div>
+<div class="two"><label>Borrowed last month<input id="fBorrow" type="number" min="0" value="20" required></label><label>Previous month<input id="fPrev" type="number" min="0" value="15" required></label></div>
+<button class="primary full">Add & Predict</button></form></div></div>
+<script src="app.js"></script>
+</body></html>
